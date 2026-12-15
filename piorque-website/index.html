@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Salt &amp; Ember</title>
+
+  <style>
+    :root {
+      --ember: #d9531e;
+      --ember-dark: #b23f12;
+      --sea: #14394a;
+      --sand: #fbf5ec;
+      --ink: #2a2a2a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--sea);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffb38f;
+      border-color: #ffb38f;
+    }
+
+    /* Highlights the current page (Home) */
+    nav a[href="index.html"] {
+      border-color: var(--ember);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      color: var(--sea);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: var(--ember-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      color: var(--sea);
+      margin-bottom: 0.3rem;
+    }
+
+    p {
+      margin-bottom: 1.1rem;
+      font-size: 1.1rem;
+    }
+
+    /* ---------- Hero ---------- */
+    #hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    #hero img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--ember);
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+      padding: 0.85rem 1.7rem;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .button:hover {
+      background: var(--ember-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Favorites cards ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      border-bottom: 4px solid var(--ember);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card h3,
+    .card p {
+      padding: 0 1rem;
+    }
+
+    .card h3 {
+      margin-top: 0.9rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background: var(--sea);
+      color: #cfe0e8;
+      text-align: center;
+      padding: 1.25rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: inherit;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav ul {
+        justify-content: center;
+        gap: 0.9rem;
+      }
+
+      #hero {
+        grid-template-columns: 1fr;
+      }
+
+      #hero img {
+        height: 240px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site header: name + navigation -->
+  <header>
+    <a class="logo" href="index.html">Salt &amp; Ember</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero section -->
+    <section id="hero">
+      <div class="hero-text">
+        <h1>Salt &amp; Ember: Grilled by the Sea</h1>
+        <p>Fresh catch, smoky grills, and the sound of the waves. Come taste the best of Bohol, right on the shores of Dimiao.</p>
+        <a class="button" href="services.html">See our menu</a>
+      </div>
+      <img src="https://th.bing.com/th/id/OIP.WFYoTiZ4AC0LI43uqVmTCgHaFs?w=264&h=204&c=7&r=0&o=7&pid=1.7&rm=3" alt="Seaside restaurant in Dimiao with tables facing the sea">
+    </section>
+
+    <!-- Favorites section -->
+    <section>
+      <h2>Today's Favorites</h2>
+      <p>From juicy grilled tuna belly to cold, creamy halo-halo, every dish is made fresh and served with a view.</p>
+      <div class="cards">
+        <article class="card">
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.UpdnaGEGW43Qzw0RO2eFugHaJ4?w=148&amp;h=198&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Grilled tuna belly on a plate">
+          <h3>Grilled Tuna Belly</h3>
+          <p>Smoky, juicy and fresh off the coals.</p>
+        </article>
+        <article class="card">
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.H0AN9hdSKb2N7tGWThtLHAHaEC?w=338&amp;h=184&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="A tall glass of halo-halo">
+          <h3>Halo-Halo</h3>
+          <p>The coolest way to end a beach day.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site footer -->
+  <footer>
+    <p>&copy; 2026 Salt &amp; Ember &middot; Seaside Road, Dimiao, Bohol</p>
+  </footer>
+
+</body>
+</html>

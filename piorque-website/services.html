@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Salt &amp; Ember</title>
+
+  <style>
+    :root {
+      --ember: #d9531e;
+      --ember-dark: #b23f12;
+      --sea: #14394a;
+      --sand: #fbf5ec;
+      --ink: #2a2a2a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--sea);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    header > a {
+      font-size: 1.6rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffb38f;
+      border-color: #ffb38f;
+    }
+
+    /* Highlights the current page (Services) */
+    nav a[href="services.html"] {
+      border-color: var(--ember);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      color: var(--sea);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--ember);
+      display: inline-block;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      color: var(--ember-dark);
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      color: var(--sea);
+      margin-bottom: 0.3rem;
+    }
+
+    p {
+      margin-bottom: 1.1rem;
+      font-size: 1.1rem;
+    }
+
+    /* ---------- Cards ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      border-bottom: 4px solid var(--ember);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card h3,
+    .card p {
+      padding: 0 1rem;
+    }
+
+    .card h3 {
+      margin-top: 0.9rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ---------- Menu table ---------- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      font-size: 1.05rem;
+    }
+
+    th,
+    td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--sea);
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fdf3e8;
+    }
+
+    tbody tr:hover {
+      background: #ffe7d6;
+    }
+
+    td:last-child,
+    th:last-child {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: bold;
+    }
+
+    td:last-child {
+      color: var(--ember-dark);
+    }
+
+    footer {
+      background: var(--sea);
+      color: #cfe0e8;
+      text-align: center;
+      padding: 1.25rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: inherit;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav ul {
+        justify-content: center;
+        gap: 0.9rem;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      th,
+      td {
+        padding: 0.65rem 0.6rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html">Salt &amp; Ember</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Services page content -->
+    <section>
+      <h1>Our Menu</h1>
+      <p>Fresh from the grill, served by the sea.</p>
+
+      <h2>What We Serve</h2>
+      <div class="cards">
+        <article class="card">
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.ejv4_nrp1mp67Swu1hCuawHaHa?w=181&amp;h=181&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Grilled tuna belly on a plate">
+          <h3>Seafood</h3>
+          <p>Fresh catch grilled over charcoal, from tuna belly to garlic butter shrimp.</p>
+        </article>
+
+        <article class="card">
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.bpi8GP9dL9cXRKu_OPhJCgHaGL?w=226&amp;h=190&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Grilled pork belly and BBQ skewers">
+          <h3>Meats</h3>
+          <p>Smoky liempo, chicken inasal and tender beef kaldereta.</p>
+        </article>
+
+        <article class="card">
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.iYmEgjs-_FK89_cUXDsh9wHaE8?w=247&amp;h=180&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="A glass of halo-halo with ice cream">
+          <h3>Desserts</h3>
+          <p>Cool down with halo-halo, leche flan and homemade ice cream.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Full Menu and Prices</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Dish</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Seafood</td><td>Grilled Tuna Belly</td><td>₱280</td></tr>
+          <tr><td>Seafood</td><td>Garlic Butter Shrimp</td><td>₱320</td></tr>
+          <tr><td>Seafood</td><td>Grilled Squid (Pusit)</td><td>₱250</td></tr>
+          <tr><td>Seafood</td><td>Kinilaw na Tanigue</td><td>₱230</td></tr>
+          <tr><td>Meats</td><td>Inihaw na Liempo</td><td>₱220</td></tr>
+          <tr><td>Meats</td><td>Chicken Inasal</td><td>₱190</td></tr>
+          <tr><td>Meats</td><td>Beef Kaldereta</td><td>₱270</td></tr>
+          <tr><td>Meats</td><td>Grilled Pork BBQ Skewers (3 sticks)</td><td>₱150</td></tr>
+          <tr><td>Desserts</td><td>Halo-Halo</td><td>₱120</td></tr>
+          <tr><td>Desserts</td><td>Leche Flan</td><td>₱90</td></tr>
+          <tr><td>Desserts</td><td>Ube Ice Cream (2 scoops)</td><td>₱100</td></tr>
+          <tr><td>Desserts</td><td>Mango Ice Cream (2 scoops)</td><td>₱100</td></tr>
+          <tr><td>Desserts</td><td>Turon with Ice Cream</td><td>₱110</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Salt &amp; Ember</p>
+  </footer>
+
+</body>
+</html>

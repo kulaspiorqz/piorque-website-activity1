@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Salt &amp; Ember</title>
+
+  <style>
+    :root {
+      --ember: #d9531e;
+      --ember-dark: #b23f12;
+      --sea: #14394a;
+      --sand: #fbf5ec;
+      --ink: #2a2a2a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--sea);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    header > a {
+      font-size: 1.6rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffb38f;
+      border-color: #ffb38f;
+    }
+
+    /* Highlights the current page (Gallery) */
+    nav a[href="gallery.html"] {
+      border-color: var(--ember);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      color: var(--sea);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--ember);
+      display: inline-block;
+    }
+
+    /* ---------- Gallery grid ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    figure {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    figure:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    figcaption {
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      color: var(--sea);
+      border-top: 3px solid var(--ember);
+    }
+
+    footer {
+      background: var(--sea);
+      color: #cfe0e8;
+      text-align: center;
+      padding: 1.25rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav ul {
+        justify-content: center;
+        gap: 0.9rem;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html">Salt &amp; Ember</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>A Taste of Salt &amp; Ember</h1>
+
+      <div class="gallery">
+        <figure>
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.UpdnaGEGW43Qzw0RO2eFugHaJ4?w=148&amp;h=198&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Grilled tuna belly with lemon">
+          <figcaption>Grilled tuna belly, fresh off the coals</figcaption>
+        </figure>
+
+        <figure>
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.j0N9Ge_yP1wh-AwvNHYBMAAAAA?w=181&amp;h=181&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Garlic butter shrimp in a bowl">
+          <figcaption>Garlic butter shrimp</figcaption>
+        </figure>
+
+        <figure>
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.jWQRITXPDNkLTjsoEwG7mAHaE8?w=181&amp;h=121&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Pork BBQ skewers on a grill">
+          <figcaption>Pork BBQ skewers sizzling on the grill</figcaption>
+        </figure>
+
+        <figure>
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.H0AN9hdSKb2N7tGWThtLHAHaEC?w=338&amp;h=184&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Halo-halo topped with leche flan">
+          <figcaption>Halo-halo to beat the heat</figcaption>
+        </figure>
+
+        <figure>
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.F5IDRIxcDh4u2QhWunkjUgHaFj?w=245&amp;h=184&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Tables by the beach at sunset">
+          <figcaption>Dinner by the sea at sunset</figcaption>
+        </figure>
+
+        <figure>
+          <img loading="lazy" src="https://th.bing.com/th/id/OIP.iWl6_Mv5Ou82lfwQlDrURgHaE7?w=181&amp;h=121&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Cozy outdoor dining area">
+          <figcaption>Our cozy dining area</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Salt &amp; Ember</p>
+  </footer>
+
+</body>
+</html>
